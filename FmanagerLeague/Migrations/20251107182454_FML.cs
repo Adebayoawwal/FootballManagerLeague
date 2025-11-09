@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace FmanagerLeague.Migrations
 {
     /// <inheritdoc />
-    public partial class FMLDatabase : Migration
+    public partial class FML : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -58,7 +58,7 @@ namespace FmanagerLeague.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Point = table.Column<int>(type: "int", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    TotalStrength = table.Column<int>(type: "int", maxLength: 10, nullable: false)
+                    TotalStrength = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -182,7 +182,8 @@ namespace FmanagerLeague.Migrations
                     Age = table.Column<int>(type: "int", nullable: false),
                     Price = table.Column<int>(type: "int", nullable: false),
                     Role = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    TeamId = table.Column<int>(type: "int", nullable: true)
+                    TeamId = table.Column<int>(type: "int", nullable: false),
+                    Team = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -191,7 +192,35 @@ namespace FmanagerLeague.Migrations
                         name: "FK_listOfPlayers_ListOfTeams_TeamId",
                         column: x => x.TeamId,
                         principalTable: "ListOfTeams",
-                        principalColumn: "Id");
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Match",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uniqueidentifier", nullable: false),
+                    TeamId = table.Column<int>(type: "int", nullable: false),
+                    TeamId2 = table.Column<int>(type: "int", nullable: false),
+                    Goal1 = table.Column<int>(type: "int", nullable: false),
+                    Goal2 = table.Column<int>(type: "int", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Match", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Match_ListOfTeams_TeamId",
+                        column: x => x.TeamId,
+                        principalTable: "ListOfTeams",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
+                    table.ForeignKey(
+                        name: "FK_Match_ListOfTeams_TeamId2",
+                        column: x => x.TeamId2,
+                        principalTable: "ListOfTeams",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Restrict);
                 });
 
             migrationBuilder.CreateIndex(
@@ -237,6 +266,16 @@ namespace FmanagerLeague.Migrations
                 name: "IX_listOfPlayers_TeamId",
                 table: "listOfPlayers",
                 column: "TeamId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Match_TeamId",
+                table: "Match",
+                column: "TeamId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Match_TeamId2",
+                table: "Match",
+                column: "TeamId2");
         }
 
         /// <inheritdoc />
@@ -259,6 +298,9 @@ namespace FmanagerLeague.Migrations
 
             migrationBuilder.DropTable(
                 name: "listOfPlayers");
+
+            migrationBuilder.DropTable(
+                name: "Match");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");

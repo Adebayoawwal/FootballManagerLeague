@@ -17,14 +17,14 @@ namespace FmanagerLeague.Controllers
         }
         // GET: TeamController
         [HttpGet]
-        public ActionResult Index()
+        public IActionResult Index()
         {
             var team= _teams.GetAll();
             return View(team);
         }
         // GET: TeamController/Create
         [HttpGet]
-        public ActionResult Create()
+        public IActionResult Create()
         {
 
             return View();
@@ -33,17 +33,17 @@ namespace FmanagerLeague.Controllers
         // POST: TeamController/Create
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Create(Team team)
+        public IActionResult Create(Team team)
         {
-            //var Teams = _teams.Add(team);
-            //_context.ListOfTeams.Add(Teams);
-            //_context.SaveChanges();
-            return View();
+            
+            _teams.Add(team);
+            _context.SaveChanges();
+            return RedirectToAction("Index", "Team");
         }
         
 
         // GET: TeamController/Edit/5
-        public ActionResult Edit(int id)
+        public IActionResult Edit(int id)
         {
             return View();
         }
@@ -51,37 +51,30 @@ namespace FmanagerLeague.Controllers
         // POST: TeamController/Edit/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Edit(int id, IFormCollection collection)
+        public IActionResult Edit(Team team)
         {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
+            _teams.Edit(team);
+            _context.SaveChanges();
+            return RedirectToAction("Index", "Team");
         }
 
         // GET: TeamController/Delete/5
-        public ActionResult Delete(int id)
+        public IActionResult Delete(int Id,Team team)
         {
-            return View();
+           var Item= _context.ListOfTeams.FirstOrDefault(t => t.Id == team.Id);
+            if(Item !=null)
+            return View(Item);
+            else return NotFound("Invaild Id");
         }
 
         // POST: TeamController/Delete/5
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public ActionResult Delete(int id, IFormCollection collection)
+        public IActionResult Delete(Team team)
         {
-            try
-            {
-                return RedirectToAction(nameof(Index));
-            }
-            catch
-            {
-                return View();
-            }
+            _teams.Delete(team);
+            _context.SaveChanges();
+            return RedirectToAction("Index", "Team");
         }
     }
-}
+    }

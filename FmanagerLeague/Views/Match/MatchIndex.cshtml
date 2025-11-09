@@ -1,0 +1,44 @@
+﻿@model List<Team>
+
+@{
+    ViewData["Title"] = "MatchIndex";
+}
+
+<h1>List Of Match</h1>
+
+<p>
+    <a asp-action="CreateMatch">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                ID
+            </th>
+            <th>
+                Name
+            </th>
+            <th>
+                Point
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @item.Id
+                </td>
+                <td>
+                    @item.Name
+                </td>
+                <td>
+                    @item.Point
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

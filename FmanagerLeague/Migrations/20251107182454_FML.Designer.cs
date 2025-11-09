@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FmanagerLeague.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251031114037_FMLDatabase")]
-    partial class FMLDatabase
+    [Migration("20251107182454_FML")]
+    partial class FML
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -24,6 +24,33 @@ namespace FmanagerLeague.Migrations
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
+
+            modelBuilder.Entity("FmanagerLeague.Models.Match", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<int>("Goal1")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Goal2")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TeamId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TeamId2")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("TeamId");
+
+                    b.HasIndex("TeamId2");
+
+                    b.ToTable("Match");
+                });
 
             modelBuilder.Entity("FmanagerLeague.Models.Player", b =>
                 {
@@ -51,7 +78,11 @@ namespace FmanagerLeague.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("TeamId")
+                    b.Property<string>("Team")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("TeamId")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -77,7 +108,6 @@ namespace FmanagerLeague.Migrations
                         .HasColumnType("int");
 
                     b.Property<int>("TotalStrength")
-                        .HasMaxLength(10)
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -287,11 +317,32 @@ namespace FmanagerLeague.Migrations
                     b.ToTable("AspNetUserTokens", (string)null);
                 });
 
+            modelBuilder.Entity("FmanagerLeague.Models.Match", b =>
+                {
+                    b.HasOne("FmanagerLeague.Models.Team", "HomeTeam1")
+                        .WithMany()
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("FmanagerLeague.Models.Team", "AwaysTeam2")
+                        .WithMany()
+                        .HasForeignKey("TeamId2")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("AwaysTeam2");
+
+                    b.Navigation("HomeTeam1");
+                });
+
             modelBuilder.Entity("FmanagerLeague.Models.Player", b =>
                 {
                     b.HasOne("FmanagerLeague.Models.Team", null)
                         .WithMany("ListOfPlayers")
-                        .HasForeignKey("TeamId");
+                        .HasForeignKey("TeamId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

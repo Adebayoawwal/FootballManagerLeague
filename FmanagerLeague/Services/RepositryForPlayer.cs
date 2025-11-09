@@ -13,34 +13,64 @@ namespace FmanagerLeague.Services
         {
             _context = context;
         }
-        public Player Add(Player player)
+        public Player Add(Player player,Team team)
         {
-            player =new Player {Id = player.Id,PlayerName=player.PlayerName,Age=player.Age,Price=player.Price,Description=player.Description,Role=player.Role};
-            var players=_context.listOfPlayers.Add(player);
+            var Player = _context.listOfPlayers.Add(new Player
+            {
+                Id= player.Id,
+                PlayerName = player.PlayerName,
+                Price = player.Price,
+                Description = player.Description,
+                Age = player.Age,
+                Role = player.Role,
+                TeamId = team.Id,
+                Team = team.Name,
+            });
+
+            if (team == null)
+            {
+                throw new Exception("Team does not exist.");
+            }
             _context.SaveChanges();
             return player;
         }
 
         public Player Delete(int id, Player player)
         {
-            var players = _context.listOfPlayers.Find(id);
+            var existing = _context.listOfPlayers.Local.FirstOrDefault(p => p.Id == player.Id);
+            if (existing != null)
+            {
+                _context.Entry(existing).State = EntityState.Detached;
+            }
             _context.listOfPlayers.Remove(player);
             _context.SaveChanges();
-            return players;
+            return player;
         }
 
         public Player Edit(int id, Player player)
         {
-            var players = _context.listOfPlayers.Find(id);
-            _context.listOfPlayers.Update(player);
-            _context.SaveChanges();
-            return players;
-        }
+            var existing = _context.listOfPlayers.Local.FirstOrDefault(p => p.Id == player.Id);
+            if (existing != null)
+            {
+                _context.Entry(existing).State = EntityState.Detached;
+            }
 
+            _context.listOfPlayers.Update(player);
+
+            _context.SaveChanges();
+            return player;
+        }
+        public Player Get(int id)
+        {
+            
+           return _context.listOfPlayers.FirstOrDefault(t => t.Id == id)?? new();
+
+        }
         public List<Player> GetAll()
         {
             List<Player> players = _context.listOfPlayers.ToList();
             return players;
         }
+
     }
 }

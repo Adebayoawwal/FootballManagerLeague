@@ -1,0 +1,62 @@
+﻿@model IEnumerable<FmanagerLeague.Models.Player>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>List Of Player</h1>
+
+<p>
+    <a asp-action="Create">Create Player</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                PlayerName
+            </th>
+            <th>
+               Description
+            </th>
+            <th>
+               Age
+            </th>
+            <th>
+                Price
+            </th>
+            <th>
+                Role
+            </th>
+            <th>
+                Team
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.PlayerName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Description)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Age)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Price)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Role)
+            </td>
+
+            <td>
+                <a class="btn btn-info" asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a class="btn btn-danger"asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

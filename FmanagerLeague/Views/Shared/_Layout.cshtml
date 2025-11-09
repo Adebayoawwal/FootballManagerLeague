@@ -9,11 +9,12 @@
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/FmanagerLeague.styles.css" asp-append-version="true" />
 </head>
+
 <body>
     <header>
         <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow mb-3">
             <div class="container-fluid">
-                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">FmanagerLeague</a>
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">Football <span style="color:blue;">Fantasy</span> League</a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
                         aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"></span>
@@ -25,6 +26,9 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link text-dark" asp-area="" asp-controller="Team" asp-action="Index">List Of Team</a>
+                        </li>
+                        <li class="nav-item">
+                           <a class="nav-link text-dark" asp-controller="Match" asp-action="MatchIndex">Go Match</a>
                         </li>
                     </ul>
                     <partial name="_LoginPartial" />

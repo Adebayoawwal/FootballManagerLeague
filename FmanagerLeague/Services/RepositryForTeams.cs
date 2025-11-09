@@ -1,5 +1,7 @@
 ﻿using FmanagerLeague.Models;
 using FmanagerLeague.Models.Interface;
+using Microsoft.EntityFrameworkCore;
+using System.Numerics;
 
 namespace FmanagerLeague.Services
 {
@@ -10,35 +12,64 @@ namespace FmanagerLeague.Services
         {
             _context = context;
         }
-        public Team Add(Team team,IFormCollection collection)
+        public Team Add(Team team)
         {
-            var teams = _context.ListOfTeams.Add(new Team
+
+            var Teams = _context.ListOfTeams.Add(new Team
             {
                 Id = team.Id,
-                Name = team.Name.ToString(),
-                Point = team.Point,
-                TotalStrength = team.TotalStrength,
-                ListOfPlayers = team.ListOfPlayers.ToList()
+                Name = team.Name,
+                Point = team.Point = 0,
+                TotalStrength = team.TotalStrength = 0,
+                ListOfPlayers = team.ListOfPlayers.ToList(),
             });
-            var Teams = _context.ListOfTeams.Add(team);
             _context.SaveChanges();
             return team;
         }
 
-        public Team Delete(int id, Team team)
+        public Team Delete(Team team)
         {
-            var Teams = _context.ListOfTeams.Find(id);
-            _context.ListOfTeams.Remove(team);
-            _context.SaveChanges();
-            return Teams;
+            var existingTeam = _context.ListOfTeams.FirstOrDefault(t => t.Id == team.Id);
+             if (existingTeam != null)
+             {
+              _context.ListOfTeams.Remove(existingTeam);
+              _context.SaveChanges();
+             }
+            return team;
+
         }
 
-        public Team Edit(int id, Team team)
+        public Team Edit(Team team)
         {
-            var Teams = _context.ListOfTeams.Find(id);
+            var local = _context.ListOfTeams
+                .Local.
+                FirstOrDefault(entry => entry.Id == team.Id);
+            if (string.IsNullOrEmpty(team.Name))
+            {
+                throw new Exception("Team name cannot be empty.");
+            }
+            //var Teams = _context.ListOfTeams.Find(team.Id);
             _context.ListOfTeams.Update(team);
             _context.SaveChanges();
-            return Teams;
+            return team;
+        }
+        //public Team EditPlayer(Team team)
+        //{
+        //    //var Teams = _context.ListOfTeams.Find(team.Id);
+        //    _context.ListOfTeams.Update(team);
+        //    _context.SaveChanges();
+        //    return team;
+        //}
+        //public Team GetPlayerTeamName(string Name)
+        //{
+        //    return _context.ListOfTeams.FirstOrDefault(t => t.Name == Name) ?? new();
+
+        //}
+
+        public Team Get(int id)
+        {
+            return _context.ListOfTeams.FirstOrDefault(t => t.Id == id);
+           
         }
 
         public List<Team> GetAll()

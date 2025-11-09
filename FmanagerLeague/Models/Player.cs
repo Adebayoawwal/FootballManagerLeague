@@ -1,5 +1,6 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using System.Diagnostics.CodeAnalysis;
 
 namespace FmanagerLeague.Models
 {
@@ -17,10 +18,10 @@ namespace FmanagerLeague.Models
         public int Price { get; set; }
         [Required]
         public string Role { get; set; }
-
+        [Required]
         public int TeamId { get; set; }
-
         [ForeignKey(nameof(TeamId))]
-        public Team Team { get; set; }
+        [Required]
+        public string Team { get; set; } 
     }
 }
