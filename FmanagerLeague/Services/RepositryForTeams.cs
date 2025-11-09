@@ -74,7 +74,7 @@ namespace FmanagerLeague.Services
 
         public List<Team> GetAll()
         {
-            List<Team> Teams = _context.ListOfTeams.ToList();
+            List<Team> Teams = _context.ListOfTeams.OrderByDescending(x => x.Point).ToList();
             return Teams;
         }
     }

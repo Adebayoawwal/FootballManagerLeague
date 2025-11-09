@@ -71,6 +71,5 @@ namespace FmanagerLeague.Services
             List<Player> players = _context.listOfPlayers.ToList();
             return players;
         }
-
     }
 }

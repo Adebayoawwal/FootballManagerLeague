@@ -23,7 +23,7 @@ namespace FmanagerLeague.Controllers
         }
         public ActionResult MatchIndex()
         {
-            return View(_match.GetAll());
+            return View(_teams.GetAll());
         }
         // GET: MatchController/Create
         [HttpGet]

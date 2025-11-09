@@ -19,9 +19,11 @@ namespace FmanagerLeague.Controllers
         }
         // GET: HomeController1
         [HttpGet]
-        public ActionResult Index()
+        public ActionResult Index(Player players,Team team)
         {
-            var player= _player.GetAll();
+            var player = _player.GetAll()
+            .Where(p => p.TeamId == team.Id)
+                     .ToList(); ;
             return View(player);
         }
 
