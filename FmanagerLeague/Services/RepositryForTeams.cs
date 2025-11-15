@@ -21,6 +21,8 @@ namespace FmanagerLeague.Services
                 Name = team.Name,
                 Point = team.Point = 0,
                 TotalStrength = team.TotalStrength = 0,
+                CoachName = team.CoachName,
+                Balance= team.Balance = 1000000000,
                 ListOfPlayers = team.ListOfPlayers.ToList(),
             });
             _context.SaveChanges();

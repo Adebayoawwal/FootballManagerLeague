@@ -22,6 +22,6 @@ namespace FmanagerLeague.Models
         public int TeamId { get; set; }
         [ForeignKey(nameof(TeamId))]
         [Required]
-        public string Team { get; set; } 
+        public Team TeamName { get; set; } 
     }
 }

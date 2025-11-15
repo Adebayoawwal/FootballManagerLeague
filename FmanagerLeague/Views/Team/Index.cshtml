@@ -21,7 +21,11 @@
             <th>
                 Point
             </th>
-            <th></th>
+            <th>
+                Coach Name
+            </th>
+            <th>
+            </th>
         </tr>
     </thead>
     <tbody>
@@ -36,6 +40,9 @@
             <td>
                 @item.Point
             </td>
+                <td>
+                    @item.CoachName
+                </td>
             <td>
                     <a class="btn btn-primary" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
                     |

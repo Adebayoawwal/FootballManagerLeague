@@ -1,8 +1,103 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="text-center league-wrapper">
+    <h1 class="league-title">Welcome to the Grand Fantasy League</h1>
+
+    <p class="league-intro">
+        The banners are raised. The horns have sounded.
+        Warriors, mages, and champions from every realm gather here —
+        to test their might, wit, and glory in the legendary <span class="league-highlight">Fantasy League</span>.
+    </p>
+
+    <p class="league-text">
+        Forge your team from heroes and legends. Earn points through epic victories, cunning strategies,
+        and a touch of luck from the gods themselves. Rise through the ranks and claim your place among the champions.
+    </p>
+
+    <p class="league-text">
+        Ready to begin your quest?
+        Learn how to master your destiny with the
+        <a href="https://learn.microsoft.com/aspnet/core" class="league-link">League Codex of ASP.NET Core</a>.
+    </p>
+
+    <p class="league-oath">
+        “In this arena, only the bold ascend.
+        Let the games begin, and may the best legend prevail.”
+    </p>
 </div>
+
+<style>
+    body {
+        background: linear-gradient(to bottom, #1a0f1f, #0b0011);
+        background-image: url('https://i.imgur.com/bv0qCZw.jpeg'); /* Optional fantasy arena background */
+        background-size: cover;
+        background-attachment: fixed;
+        color: #f0e6d2;
+        font-family: 'Cardo', serif;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+    }
+
+    .league-wrapper {
+        background: rgba(0, 0, 0, 0.7);
+        border: 3px solid #d4af37;
+        border-radius: 12px;
+        padding: 3rem;
+        margin: 5rem auto;
+        max-width: 850px;
+        box-shadow: 0 0 30px rgba(212, 175, 55, 0.5);
+    }
+
+    .league-title {
+        font-family: 'Cinzel Decorative', serif;
+        font-size: 3.2rem;
+        color: #ffd700;
+        text-shadow: 0 0 15px #b8860b;
+        margin-bottom: 1.5rem;
+    }
+
+    .league-intro {
+        font-size: 1.3rem;
+        line-height: 1.6;
+        margin-bottom: 1.5rem;
+    }
+
+    .league-highlight {
+        color: #ffcc33;
+        font-weight: bold;
+        text-shadow: 0 0 10px #ffcc33;
+    }
+
+    .league-text {
+        font-size: 1.15rem;
+        margin-top: 1.2rem;
+        color: #e8d9b9;
+        line-height: 1.7;
+    }
+
+    .league-oath {
+        font-style: italic;
+        margin-top: 2rem;
+        color: #d4af37;
+        font-size: 1.1rem;
+        border-top: 1px solid #b8860b;
+        padding-top: 1rem;
+    }
+
+    .league-link {
+        color: #a68bff;
+        text-decoration: none;
+        border-bottom: 1px solid #a68bff;
+        transition: 0.3s;
+        font-weight: bold;
+    }
+
+        .league-link:hover {
+            color: #ffd700;
+            border-color: #ffd700;
+            text-shadow: 0 0 10px #ffd700;
+        }
+</style>

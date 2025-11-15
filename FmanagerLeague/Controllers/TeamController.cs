@@ -35,7 +35,6 @@ namespace FmanagerLeague.Controllers
         [ValidateAntiForgeryToken]
         public IActionResult Create(Team team)
         {
-            
             _teams.Add(team);
             _context.SaveChanges();
             return RedirectToAction("Index", "Team");
