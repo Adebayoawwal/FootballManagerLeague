@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace FmanagerLeague.Migrations
 {
     /// <inheritdoc />
-    public partial class FML : Migration
+    public partial class FMLD : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -58,6 +58,8 @@ namespace FmanagerLeague.Migrations
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Point = table.Column<int>(type: "int", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    CoachName = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Balance = table.Column<int>(type: "int", nullable: false),
                     TotalStrength = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -182,8 +184,7 @@ namespace FmanagerLeague.Migrations
                     Age = table.Column<int>(type: "int", nullable: false),
                     Price = table.Column<int>(type: "int", nullable: false),
                     Role = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    TeamId = table.Column<int>(type: "int", nullable: false),
-                    Team = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                    TeamId = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
                 {

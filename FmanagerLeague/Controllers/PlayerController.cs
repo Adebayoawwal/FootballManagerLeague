@@ -19,11 +19,17 @@ namespace FmanagerLeague.Controllers
         }
         // GET: HomeController1
         [HttpGet]
+        public ActionResult IndexPlayer(Player players, Team team)
+        {
+            var player = _player.GetAll();
+            return View(player);
+        }
+        [HttpGet]
         public ActionResult Index(Player players,Team team)
         {
             var player = _player.GetAll()
-            .Where(p => p.TeamId == team.Id)
-                     .ToList(); ;
+           .Where(p => p.TeamId == team.Id)
+                     .ToList();
             return View(player);
         }
 
@@ -39,19 +45,28 @@ namespace FmanagerLeague.Controllers
         [ValidateAntiForgeryToken]
         public ActionResult Create(Player player)
         {
+            
             var team = _repositryForTeams.Get(player.TeamId);
-            if (team == null)
-            {
-                ModelState.AddModelError("", "Team not found.");
-                return View(player);
+            if(team.Balance > player.Price) {
+                if (team == null)
+                {
+                    ModelState.AddModelError("", "Team not found.");
+                    return View(player);
+                }
+                var rand = new Random();
+                var power = rand.Next(1, 10);
+                team.TotalStrength += power;
+                var B=team.Balance -= player.Price;
+                B = team.Balance;
+                var playerTeam = player.TeamName = team;
+                //.ListOfPlayers.Add(player);
+                _repositryForTeams.Edit(team);
+                _player.Add(player, team);
             }
-            var rand = new Random();
-            var power = rand.Next(1, 10);
-            team.TotalStrength  += power;
-            var playerTeam = player.Team = team.Name;
-            //.ListOfPlayers.Add(player);
-            _repositryForTeams.Edit(team);
-            _player.Add(player,team);
+            else
+            {
+                ModelState.AddModelError("", "You do not have enough Money to create a player.");
+            }
             _context.SaveChanges();
             return RedirectToAction("Index", "Team");
         }
@@ -70,7 +85,7 @@ namespace FmanagerLeague.Controllers
         public ActionResult Edit(int Id,Player player)
         {
             var team = _repositryForTeams.Get(player.TeamId);
-             player.Team = team.Name;
+             player.TeamName = team;
             //.ListOfPlayers.Add(player);
             //_repositryForTeams.Edit(team);
             _player.Edit(Id,player);
@@ -86,14 +101,13 @@ namespace FmanagerLeague.Controllers
         }
 
         // POST: HomeController1/Delete/5
-        [HttpPost]
+        [HttpPost]  
         [ValidateAntiForgeryToken]
         public ActionResult Delete(int Id, Player player)
         {
             var team = _repositryForTeams.Get(player.TeamId);
-             //player.Team = team.Name;
-            //.ListOfPlayers.Add(player);
-            //_repositryForTeams.Edit(team);
+            //var B=team.Balance += player.Price;
+            //B = team.Balance;
             _player.Delete(Id, player);
             _context.SaveChanges();
             return RedirectToAction("Index", "Player");

@@ -19,12 +19,12 @@ namespace FmanagerLeague.Services
             {
                 Id= player.Id,
                 PlayerName = player.PlayerName,
-                Price = player.Price,
+                Price = player.Price=10000,
                 Description = player.Description,
                 Age = player.Age,
                 Role = player.Role,
                 TeamId = team.Id,
-                Team = team.Name,
+                TeamName = team,
             });
 
             if (team == null)

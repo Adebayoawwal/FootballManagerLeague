@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace FmanagerLeague.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251107182454_FML")]
-    partial class FML
+    [Migration("20251114202632_FMLD")]
+    partial class FMLD
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -78,10 +78,6 @@ namespace FmanagerLeague.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<string>("Team")
-                        .IsRequired()
-                        .HasColumnType("nvarchar(max)");
-
                     b.Property<int>("TeamId")
                         .HasColumnType("int");
 
@@ -99,6 +95,13 @@ namespace FmanagerLeague.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Balance")
+                        .HasColumnType("int");
+
+                    b.Property<string>("CoachName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -338,11 +341,13 @@ namespace FmanagerLeague.Migrations
 
             modelBuilder.Entity("FmanagerLeague.Models.Player", b =>
                 {
-                    b.HasOne("FmanagerLeague.Models.Team", null)
+                    b.HasOne("FmanagerLeague.Models.Team", "TeamName")
                         .WithMany("ListOfPlayers")
                         .HasForeignKey("TeamId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("TeamName");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>

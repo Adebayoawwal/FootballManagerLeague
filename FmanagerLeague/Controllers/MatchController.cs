@@ -67,13 +67,13 @@ namespace FmanagerLeague.Controllers
                 {
                     awayTeam.Point += 3;
                     _teams.Edit(awayTeam);
-                    return RedirectToAction("Index", "Team");
+                return RedirectToAction("Index", "Team");
                 }
                 else
                 {
                     homeTeam.Point += 1;
                     awayTeam.Point += 1;
-                    _teams.Edit(awayTeam);
+                _teams.Edit(awayTeam);
                 }
                 _context.Match.Add(match);
                 _context.SaveChanges();
